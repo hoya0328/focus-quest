@@ -35,7 +35,7 @@
 | [app/components/StudyQuizPanel.tsx](../../app/components/StudyQuizPanel.tsx) | `StudyCheckpointPanel` (L103), `StudyRecallPanel` (L176) |
 | [app/components/SupportButton.tsx](../../app/components/SupportButton.tsx) | `SupportButton` (L7) |
 | [app/components/VisitAnalytics.tsx](../../app/components/VisitAnalytics.tsx) | `VisitAnalytics` (L8) |
-| [app/components/WeeklyAdventureLog.tsx](../../app/components/WeeklyAdventureLog.tsx) | `WeeklyAdventureLog` (L50) |
+| [app/components/WeeklyAdventureLog.tsx](../../app/components/WeeklyAdventureLog.tsx) | `WeeklyAdventureLog` (L48) |
 | [app/components/visit-analytics.css](../../app/components/visit-analytics.css) | 스타일시트 |
 | [app/focus-quest-2026.css](../../app/focus-quest-2026.css) | 스타일시트 |
 | [app/globals.css](../../app/globals.css) | 스타일시트 |

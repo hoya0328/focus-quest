@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import CompanionEvolutionSprite from "@/app/components/CompanionEvolutionSprite";
 import type {
   AdventureId,
   FocusRecord,
@@ -11,13 +11,11 @@ type AdventureSummary = {
   id: AdventureId;
   friend: string;
   name: string;
-  image: string;
-  imageWidth: number;
-  imageHeight: number;
 };
 
 type WeeklyAdventureLogProps = {
   adventures: AdventureSummary[];
+  assetBasePath: string;
   focusStreak: number;
   onRestart: (record: FocusRecord) => void;
   onStartFirst: () => void;
@@ -49,6 +47,7 @@ function historyLabel(record: FocusRecord, adventure: AdventureSummary) {
 
 export default function WeeklyAdventureLog({
   adventures,
+  assetBasePath,
   focusStreak,
   onRestart,
   onStartFirst,
@@ -124,13 +123,13 @@ export default function WeeklyAdventureLog({
                 adventures[0];
               return (
                 <li key={record.id}>
-                  <span className="expedition-history-portrait">
-                    <Image
-                      alt=""
-                      height={adventure.imageHeight}
-                      src={adventure.image}
-                      unoptimized
-                      width={adventure.imageWidth}
+                  <span className="expedition-history-portrait" aria-hidden="true">
+                    <CompanionEvolutionSprite
+                      adventureId={adventure.id}
+                      assetBasePath={assetBasePath}
+                      friend={adventure.friend}
+                      rendition="preview"
+                      stage={1}
                     />
                   </span>
                   <div>
@@ -148,13 +147,13 @@ export default function WeeklyAdventureLog({
           </ul>
         ) : (
           <div className="expedition-empty-state">
-            <span className="expedition-empty-companion">
-              <Image
-                alt=""
-                height={selectedAdventure.imageHeight}
-                src={selectedAdventure.image}
-                unoptimized
-                width={selectedAdventure.imageWidth}
+            <span className="expedition-empty-companion" aria-hidden="true">
+              <CompanionEvolutionSprite
+                adventureId={selectedAdventure.id}
+                assetBasePath={assetBasePath}
+                friend={selectedAdventure.friend}
+                rendition="preview"
+                stage={1}
               />
             </span>
             <div>

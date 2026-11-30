@@ -2343,6 +2343,7 @@ export default function Home() {
 
           <WeeklyAdventureLog
             adventures={adventures}
+            assetBasePath={publicBasePath}
             focusStreak={focusStreak}
             onRestart={restartAdventure}
             onStartFirst={() => {

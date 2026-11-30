@@ -60,6 +60,21 @@ test("world progress stays isolated to the selected companion", async ({
   ).toContainText("복원 1/5");
 });
 
+test("recent records reuse the companion preview already fetched by the home screen", async ({ page }) => {
+  const originalPortraits: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/characters/")) originalPortraits.push(path);
+  });
+  await seedHistory(page, completedHistory(1, "fish"));
+  await openHome(page);
+
+  const portrait = page.locator(".expedition-history-portrait .companion-evolution-sprite");
+  await portrait.scrollIntoViewIfNeeded();
+  await expect(portrait).toHaveCSS("background-image", /\/previews\/fish-companion\.webp/);
+  expect(originalPortraits).toEqual([]);
+});
+
 test("the unlocked world background is served inside the Phaser scene", async ({
   page,
 }) => {

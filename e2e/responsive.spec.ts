@@ -54,6 +54,10 @@ test("the first viewport contains the quick start and fetches only menu art", as
   expect(memoryCopy?.width ?? 0).toBeGreaterThan(120);
   await page.locator(".world-restoration-card").first().scrollIntoViewIfNeeded();
   await expect.poll(() => requests.has("/backgrounds/world-stages/hike-stage-2.webp")).toBe(true);
+  const firstRecordPortrait = page.locator(".expedition-empty-companion .companion-evolution-sprite");
+  await firstRecordPortrait.scrollIntoViewIfNeeded();
+  await expect(firstRecordPortrait).toHaveCSS("background-image", /\/previews\/hike-companion\.webp/);
+  expect([...requests].filter((path) => path.startsWith("/characters/"))).toEqual([]);
 
   await page.getByRole("radio", { name: /나루/ }).click();
   await page.getByRole("button", { name: "나루와 25분 시작" }).click();

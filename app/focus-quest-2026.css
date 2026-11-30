@@ -606,10 +606,8 @@
   background: #163741;
 }
 
-.focus-quest-app .expedition-history-portrait img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
+.focus-quest-app .expedition-history-portrait .companion-evolution-sprite {
+  width: 39px;
 }
 
 .focus-quest-app .expedition-recent li > div {
@@ -654,7 +652,7 @@
   place-items: center;
 }
 
-.focus-quest-app .expedition-empty-companion img { width: 92px; height: 92px; object-fit: contain; }
+.focus-quest-app .expedition-empty-companion .companion-evolution-sprite { width: 57px; }
 .focus-quest-app .expedition-empty-state strong { color: #eee7de; }
 .focus-quest-app .expedition-empty-state p { margin: 5px 0 0; color: #918a99; font-size: var(--text-sm); }
 
