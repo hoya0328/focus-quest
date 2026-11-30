@@ -28,9 +28,15 @@ test("stacked setup previews leave the controls above the fold", async () => {
   assert.match(css, /max-width: 48rem[\s\S]*preview-panel[^}]*min-height: 300px/);
 });
 
-test("focus transitions reset scroll and companion radios support arrow keys", async () => {
-  const source = await read("app/page.tsx");
-  assert.match(source, /screen === "complete" \|\| screen === "focus"/);
-  assert.match(source, /event\.key === "ArrowRight" \|\| event\.key === "ArrowDown"/);
-  assert.match(source, /tabIndex=\{active \? 0 : -1\}/);
+test("focus transitions reset scroll and the companion picker exposes its selection", async () => {
+  const [home, picker] = await Promise.all([
+    read("app/page.tsx"),
+    read("app/components/CompanionGate.tsx"),
+  ]);
+  assert.match(home, /screen === "complete" \|\| screen === "focus"/);
+  assert.match(home, /<CompanionGate\b/);
+  assert.match(picker, /role="radiogroup"/);
+  assert.match(picker, /role="radio"/);
+  assert.match(picker, /aria-checked=\{active\}/);
+  assert.match(picker, /tabIndex=\{active \? 0 : -1\}/);
 });

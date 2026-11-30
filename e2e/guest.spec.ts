@@ -49,10 +49,18 @@ test("keyboard quick start finishes a single expedition and offers five minutes 
   await page.getByRole("button", { name: "친구 선택으로 돌아가기" }).click();
 
   await page.getByRole("radio", { name: /모리/ }).focus();
-  await page.keyboard.press("End");
-  const bori = page.getByRole("radio", { name: /보리/ });
-  await expect(bori).toBeFocused();
-  await expect(bori).toBeChecked();
+  for (const [key, friend] of [
+    ["ArrowRight", "나루"],
+    ["ArrowDown", "보리"],
+    ["ArrowLeft", "나루"],
+    ["ArrowUp", "모리"],
+    ["End", "보리"],
+  ]) {
+    await page.keyboard.press(key);
+    const companion = page.getByRole("radio", { name: new RegExp(friend) });
+    await expect(companion).toBeFocused();
+    await expect(companion).toBeChecked();
+  }
   await page.getByRole("button", { name: "보리와 25분 시작" }).click();
   await expect(page.locator(".focus-screen.focus-fish")).toBeVisible();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("haru-focus-active-session")!))).toMatchObject({
