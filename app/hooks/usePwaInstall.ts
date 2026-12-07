@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getInstallPlatform } from "@/lib/pwa-install";
+import { isNativeApp } from "@/lib/native-app";
 
 type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: "accepted" | "dismissed" }> };
 const subscribePlatform = () => () => {};
 const getPlatform = () => getInstallPlatform(navigator.userAgent, navigator.maxTouchPoints);
 const getServerPlatform = () => "desktop" as const;
-const getStandalone = () => window.matchMedia("(display-mode: standalone)").matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+const getStandalone = () => isNativeApp() || window.matchMedia("(display-mode: standalone)").matches || Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
 const getServerStandalone = () => false;
 function subscribeStandalone(notify: () => void) {
   const mode = window.matchMedia("(display-mode: standalone)");

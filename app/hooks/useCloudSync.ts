@@ -24,6 +24,7 @@ import {
   isGoogleAuthEnabled,
   isSupabaseConfigured,
 } from "@/lib/supabase-client";
+import { isNativeApp } from "@/lib/native-app";
 
 export type CloudSyncStatus =
   | "checking"
@@ -625,7 +626,7 @@ export function useCloudSync({
     authProvider: supabase ? ("supabase" as const) : ("chatgpt" as const),
     deleteAccount,
     deleteCloudData,
-    googleAuthEnabled: Boolean(supabase && isGoogleAuthEnabled),
+    googleAuthEnabled: Boolean(supabase && isGoogleAuthEnabled) && !isNativeApp(),
     message,
     passwordRecovery,
     resetPassword,

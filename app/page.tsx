@@ -21,6 +21,14 @@ import CampReflectionPanel from "@/app/components/CampReflectionPanel";
 import RetentionPanel from "@/app/components/RetentionPanel";
 import WeeklyAdventureLog from "@/app/components/WeeklyAdventureLog";
 import InstallGuide from "@/app/components/InstallGuide";
+import {
+  cancelNativeDailyReminder,
+  cancelNativeSessionEnd,
+  isNativeApp,
+  requestNativeNotificationPermission,
+  scheduleNativeDailyReminder,
+  scheduleNativeSessionEnd,
+} from "@/lib/native-app";
 import SupportButton from "@/app/components/SupportButton";
 import OperatorInboxLink from "@/app/components/OperatorInboxLink";
 import { usePwaInstall } from "@/app/hooks/usePwaInstall";
@@ -170,6 +178,7 @@ type Adventure = {
 };
 
 async function saveBackgroundReminder(reminderTime: string) {
+  if (isNativeApp()) return scheduleNativeDailyReminder(reminderTime);
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
     throw new Error("이 브라우저는 백그라운드 알림을 지원하지 않아요.");
   }
@@ -204,6 +213,7 @@ async function saveBackgroundReminder(reminderTime: string) {
 }
 
 async function removeBackgroundReminder() {
+  if (isNativeApp()) return cancelNativeDailyReminder();
   if (!("serviceWorker" in navigator)) return;
   const registration = await navigator.serviceWorker.ready;
   const subscription = await registration.pushManager.getSubscription();
@@ -978,8 +988,8 @@ export default function Home() {
     }
     setNotificationsEnabled(
       window.localStorage.getItem(NOTIFICATION_KEY) === "true" &&
-        "Notification" in window &&
-        Notification.permission === "granted",
+        (isNativeApp() ||
+          ("Notification" in window && Notification.permission === "granted")),
     );
     setMiniTimerSupported("documentPictureInPicture" in window);
     if (stored) {
@@ -1369,7 +1379,8 @@ export default function Home() {
       const reachedFinalDestination =
         !session.expedition ||
         session.expedition.currentSet >= session.expedition.totalSets;
-      if (notificationsEnabled && Notification.permission === "granted") {
+      // The native app already scheduled this at session start.
+      if (notificationsEnabled && !isNativeApp() && Notification.permission === "granted") {
         new Notification(
           reachedFinalDestination ? "모험을 완주했어요!" : "원정 체크포인트 도착",
           { body: `${session.focusIntent || "집중"} · ${session.durationMinutes}분 완료` },
@@ -1397,6 +1408,14 @@ export default function Home() {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
   }, [screen]);
+
+  // Fires while the app is suspended or closed; pause, exit and completion cancel it.
+  useEffect(() => {
+    if (!isNativeApp() || !notificationsEnabled || sessionMode !== "focus") return;
+    if (screen !== "focus" || paused || !endAt) return;
+    void scheduleNativeSessionEnd(endAt, "집중 시간이 끝났어요", "앱으로 돌아와 모험을 확인해 주세요.");
+    return () => void cancelNativeSessionEnd();
+  }, [endAt, notificationsEnabled, paused, screen, sessionMode]);
 
   useEffect(() => {
     if (screen !== "focus" || paused || !endAt) return;
@@ -1638,7 +1657,7 @@ export default function Home() {
   const dismissRecoveryQuest = () => commitRecoveryQuest(null);
 
   const toggleNotifications = async () => {
-    if (!("Notification" in window)) return;
+    if (!isNativeApp() && !("Notification" in window)) return;
     if (notificationsEnabled) {
       await removeBackgroundReminder();
       setNotificationsEnabled(false);
@@ -1646,8 +1665,9 @@ export default function Home() {
       setPushReminderMessage("출발 알림을 껐어요.");
       return;
     }
-    const permission = await Notification.requestPermission();
-    const enabled = permission === "granted";
+    const enabled = isNativeApp()
+      ? await requestNativeNotificationPermission()
+      : (await Notification.requestPermission()) === "granted";
     if (!enabled) {
       setPushReminderMessage("브라우저 설정에서 알림을 허용해 주세요.");
       return;

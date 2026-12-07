@@ -39,10 +39,10 @@
 | [app/components/visit-analytics.css](../../app/components/visit-analytics.css) | 스타일시트 |
 | [app/focus-quest-2026.css](../../app/focus-quest-2026.css) | 스타일시트 |
 | [app/globals.css](../../app/globals.css) | 스타일시트 |
-| [app/hooks/useCloudSync.ts](../../app/hooks/useCloudSync.ts) | `CloudSyncStatus` (L28), `AuthActionResult` (L36), `useCloudSync` (L52) |
+| [app/hooks/useCloudSync.ts](../../app/hooks/useCloudSync.ts) | `CloudSyncStatus` (L29), `AuthActionResult` (L37), `useCloudSync` (L53) |
 | [app/hooks/usePlusInterest.ts](../../app/hooks/usePlusInterest.ts) | `PlusInterestLevel` (L6), `PlusPriceBand` (L7), `usePlusInterest` (L19) |
 | [app/hooks/useProductTelemetry.ts](../../app/hooks/useProductTelemetry.ts) | `ProductEventName` (L12), `useProductTelemetry` (L40) |
-| [app/hooks/usePwaInstall.ts](../../app/hooks/usePwaInstall.ts) | `usePwaInstall` (L19) |
+| [app/hooks/usePwaInstall.ts](../../app/hooks/usePwaInstall.ts) | `usePwaInstall` (L20) |
 | [app/hooks/useSilentCamp.ts](../../app/hooks/useSilentCamp.ts) | `CampStatus` (L23), `CampRole` (L24), `CampContact` (L25), `CampHistoryEntry` (L32), `CampInvitation` (L40), `useSilentCamp` (L105) |
 | [app/hooks/useStudyMaterials.ts](../../app/hooks/useStudyMaterials.ts) | `MaterialPhase` (L16), `useStudyMaterials` (L58) |
 | [app/hooks/useStudyProgress.ts](../../app/hooks/useStudyProgress.ts) | `useStudyProgress` (L24) |
@@ -53,7 +53,7 @@
 | [app/operations/page.tsx](../../app/operations/page.tsx) | `metadata` (L5), `OperationsPage` (L11) |
 | [app/operations/support/SupportInbox.tsx](../../app/operations/support/SupportInbox.tsx) | `SupportInbox` (L8) |
 | [app/operations/support/page.tsx](../../app/operations/support/page.tsx) | `metadata` (L6), `SupportInboxPage` (L12) |
-| [app/page.tsx](../../app/page.tsx) | `Home` (L528) |
+| [app/page.tsx](../../app/page.tsx) | `Home` (L538) |
 | [app/privacy/page.tsx](../../app/privacy/page.tsx) | `metadata` (L10), `PrivacyPage` (L29) |
 | [app/privacy/privacy.css](../../app/privacy/privacy.css) | 스타일시트 |
 | [app/robots.txt/route.ts](../../app/robots.txt/route.ts) | `GET` (L3) |
@@ -79,6 +79,7 @@
 | [lib/cloud-sync-backends.ts](../../lib/cloud-sync-backends.ts) | `CloudBackendResponse` (L19), `CloudBackend` (L24), `createApiCloudBackend` (L83), `createSupabaseCloudBackend` (L117) |
 | [lib/companion-growth.ts](../../lib/companion-growth.ts) | `COMPANION_GROWTH_STORAGE_KEY` (L3), `MAX_COMPANION_GROWTH_ENTRIES` (L4), `CompanionGrowthEntry` (L6), `CompanionStage` (L13), `CompanionGrowth` (L15), `parseCompanionGrowthEntries` (L50), `parseStoredCompanionGrowth` (L58), `growthEntriesFromHistory` (L67), `mergeCompanionGrowthEntries` (L79), `addCompanionGrowthRecord` (L97), `getCompanionGrowth` (L105) |
 | [lib/local-study-coach.ts](../../lib/local-study-coach.ts) | `LocalStudyGuide` (L3), `createLocalStudyGuide` (L33) |
+| [lib/native-app.ts](../../lib/native-app.ts) | `isNativeApp` (L5), `requestNativeNotificationPermission` (L13), `scheduleNativeDailyReminder` (L18), `cancelNativeDailyReminder` (L31), `scheduleNativeSessionEnd` (L36), `cancelNativeSessionEnd` (L44) |
 | [lib/operating-policy.ts](../../lib/operating-policy.ts) | `OPERATING_POLICY_VERSION` (L1), `TERMS_VERSION` (L2), `TERMS_PATH` (L3), `BACKUP_RETENTION_DAYS` (L4), `EVENT_RETENTION_DAYS` (L5), `RESOLVED_CASE_RETENTION_DAYS` (L6), `MAX_STUDY_PDFS` (L7), `MAX_STUDY_PDF_TOTAL_BYTES` (L8), `expirationDate` (L9) |
 | [lib/operations-dashboard.ts](../../lib/operations-dashboard.ts) | `DashboardEvent` (L3), `operatorIds` (L13), `buildDashboard` (L22), `OperationsDashboard` (L61), `createOperationsEndpoint` (L72) |
 | [lib/operations.ts](../../lib/operations.ts) | `ProductEventSnapshot` (L1), `OperationsReport` (L7), `buildOperationsReport` (L23), `BackupManifest` (L74), `validateBackupManifest` (L81) |
@@ -133,6 +134,7 @@
 | [tests/documentation.test.mjs](../../tests/documentation.test.mjs) | — |
 | [tests/launch-analytics.test.mjs](../../tests/launch-analytics.test.mjs) | — |
 | [tests/local-study-coach.test.mjs](../../tests/local-study-coach.test.mjs) | — |
+| [tests/native-app.test.mjs](../../tests/native-app.test.mjs) | — |
 | [tests/operating-policy.test.mjs](../../tests/operating-policy.test.mjs) | — |
 | [tests/operations.test.mjs](../../tests/operations.test.mjs) | — |
 | [tests/pdf-analysis.test.mjs](../../tests/pdf-analysis.test.mjs) | — |
