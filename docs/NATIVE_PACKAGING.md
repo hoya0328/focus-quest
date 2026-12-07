@@ -36,7 +36,7 @@ Focus Quest는 Supabase 인증과 Cloudflare API를 사용하는 온라인 서�
 | 오프라인 | `native-web/index.html` 연결 안내 화면 |
 | 빌드 검증 | GitHub Actions `iOS build` (서명 없는 시뮬레이터 빌드) |
 
-설정이나 플러그인을 바꾸면 `npx cap sync ios`를 실행한다.
+설정이나 플러그인을 바꾸면 `npx cap sync ios`를 실행한다. Capacitor CLI는 Node 24 이상이 필요하다.
 
 ### 제출 전 할 일
 
