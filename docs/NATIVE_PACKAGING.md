@@ -38,14 +38,36 @@ Focus Quest는 Supabase 인증과 Cloudflare API를 사용하는 온라인 서�
 
 설정이나 플러그인을 바꾸면 `npx cap sync ios`를 실행한다. Capacitor CLI는 Node 24 이상이 필요하다.
 
-### 제출 전 할 일
+### 앱 출시 투두 (2026-12-08 기준)
 
-1. Apple Developer Program 가입·결제 (계정 소유자 직접)
-2. App Store Connect에 위 Bundle ID로 앱 생성
-3. 서명·TestFlight 업로드 경로 구성 (API 키는 저장소에 넣지 않고 CI 비밀값으로 보관)
-4. 실기기 TestFlight 검증: 알림(잠금·앱 종료), 배경음, 로그인, PDF 업로드, 노치·홈 인디케이터
-5. 스크린샷: iPhone 6.9형과 iPad 13형 (제출 시점의 App Store Connect 규격 확인)
-6. 심사용 데모 계정 준비
+**1. 계정 (소유자 직접)**
+- [ ] Apple Developer Program 가입·결제
+- [ ] Bundle ID `com.hoya0328.focusquest` 확정, App Store Connect에 앱 생성
+- [ ] Google Play Console 가입·결제
+
+**2. 심사 보완 (계정 없이 지금 가능)**
+- [ ] 캠프 채팅 부적절 표현 필터 추가 (신고·차단은 있음, 필터는 코드에 없음)
+- [ ] 이용약관의 부적절 콘텐츠 금지·제재 조항 확인
+- [ ] 개인정보 처리방침에 앱 로컬 알림 설명 추가
+- [ ] 심사용 데모 계정 준비
+- [ ] 스토어 설명 초안 확정 (아래)
+
+**3. iPhone 빌드·검증 (Apple 가입 후)**
+- [ ] 서명·TestFlight 업로드 CI 구성 (API 키는 CI 비밀값으로 보관)
+- [ ] 실기기: 잠금·앱 종료 상태의 알림
+- [ ] 실기기: 배경음 (무음 스위치·화면 잠금)
+- [ ] 실기기: 가입 메일 인증·로그인·계정 삭제
+- [ ] 실기기: PDF 업로드, 노치·홈 인디케이터, 전체 화면 버튼(iPhone에서 반응이 없을 수 있음), 오프라인 화면
+- [ ] 스크린샷: iPhone 6.9형·iPad 13형 (제출 시점 규격 확인)
+- [ ] 심사 제출
+
+**4. Android (Play Console 가입 후)**
+- [ ] TWA 프로젝트 생성, Digital Asset Links 배포
+- [ ] 테스터 12명 이상, 14일 연속 비공개 테스트
+- [ ] 프로덕션 출시 신청
+
+**함께 진행**
+- [ ] 베타 테스터 15~20명 모집 (Android 테스트 요건과 겸용)
 
 ### 스토어 정보 초안
 
