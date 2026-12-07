@@ -83,12 +83,19 @@ export function createCampInviteUrl(value: string | URL, code: string) {
   return url.toString();
 }
 
+// shortcut: client-side word list that spacing or symbols can evade, move to a server check if reports show abuse.
+const OBJECTIONABLE = /씨발|씨바|시발(?!점|역|택시)|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|지랄|개새끼|좆|니애미|느금마|fuck|shit|bitch|cunt|nigger|asshole/gi;
+
+function cleanCampText(value: string) {
+  return value.trim().replace(/\s+/g, " ").replace(OBJECTIONABLE, "**");
+}
+
 export function normalizeCampNickname(value: string) {
-  return value.trim().replace(/\s+/g, " ").slice(0, 12);
+  return cleanCampText(value).slice(0, 12);
 }
 
 export function normalizeCampChatMessage(value: string) {
-  return value.trim().replace(/\s+/g, " ").slice(0, 120);
+  return cleanCampText(value).slice(0, 120);
 }
 
 export function parseSilentCampResumeState(

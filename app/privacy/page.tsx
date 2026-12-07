@@ -132,7 +132,7 @@ export default function PrivacyPage() {
           <p>웹 호스팅·정적 파일 전달·API 실행·접속 보호·오류 로그를 처리합니다. 접속 IP·기기/브라우저·요청 URL·시각·상태, API 이용에 필요한 인증 토큰·구독 정보·삭제 요청 등이 처리될 수 있습니다. 서비스 접속·API 요청 시 암호화된 네트워크로 전달되며 대한민국·미국 등을 포함한 글로벌 네트워크에서 처리될 수 있습니다. 특정 국가에만 처리를 고정하는 설정은 현재 사용하지 않습니다.</p>
           <p>Cloudflare의 개인정보 문의는 <a href="mailto:privacyquestions@cloudflare.com">privacyquestions@cloudflare.com</a>입니다. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare 개인정보 안내</a>, <a href="https://www.cloudflare.com/network/" target="_blank" rel="noopener noreferrer">네트워크 운영 국가</a>, <a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/" target="_blank" rel="noopener noreferrer">Workers 로그 보관 안내</a>에서 처리 위치와 기술 로그 보관 정책을 확인할 수 있습니다.</p>
           <h3>브라우저 알림 제공자·문의 메일</h3>
-          <p>Push를 켜면 사용 중인 브라우저·OS의 Push 서비스가 구독 주소와 알림 내용을 전달합니다. 실제 제공자는 기기·브라우저에 따라 달라지며 국외에서 처리될 수 있습니다. 학습 목표·PDF 본문은 알림 내용에 넣지 않습니다. 이메일 문의는 이용자의 메일 서비스와 운영자의 네이버 메일을 통해 전달·보관됩니다.</p>
+          <p>Push를 켜면 사용 중인 브라우저·OS의 Push 서비스가 구독 주소와 알림 내용을 전달합니다. 실제 제공자는 기기·브라우저에 따라 달라지며 국외에서 처리될 수 있습니다. 학습 목표·PDF 본문은 알림 내용에 넣지 않습니다. iOS 앱의 종료·출발 알림은 기기에서만 예약하며 알림 구독 정보를 서버에 보내지 않습니다. 이메일 문의는 이용자의 메일 서비스와 운영자의 네이버 메일을 통해 전달·보관됩니다.</p>
           <p>호스팅·인증에 필요한 통신을 거부하려면 서비스 이용을 중단하거나 계정 삭제를 요청할 수 있습니다. PDF·캠프·알림은 사용하지 않는 방식으로 관련 처리를 피할 수 있습니다. 처리 위치·위탁 범위에 대한 자세한 확인 또는 거부·중단 요청은 운영자에게 문의해 주세요. 외부 AI 제공자에게 PDF를 전송하는 기능을 추가할 경우에는 적용 전에 별도로 안내하겠습니다.</p>
         </section>
 

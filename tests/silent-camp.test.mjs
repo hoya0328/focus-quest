@@ -59,6 +59,9 @@ test("the earliest valid presence member becomes leader", () => {
 test("camp profiles and chat are bounded before realtime use", () => {
   assert.equal(normalizeCampNickname("  긴   모험가 이름입니다  "), "긴 모험가 이름입니다");
   assert.equal(normalizeCampChatMessage("  같이   시작해요  "), "같이 시작해요");
+  assert.equal(normalizeCampChatMessage("아 씨발 FUCK"), "아 ** **");
+  assert.equal(normalizeCampChatMessage("시발점에서 새끼손가락 걸고"), "시발점에서 새끼손가락 걸고");
+  assert.equal(normalizeCampNickname("병신왕"), "**왕");
   assert.deepEqual(
     parseSilentCampMember({
       memberId: "member-1",

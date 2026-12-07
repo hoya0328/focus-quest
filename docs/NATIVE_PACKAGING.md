@@ -46,11 +46,11 @@ Focus Quest는 Supabase 인증과 Cloudflare API를 사용하는 온라인 서�
 - [ ] Google Play Console 가입·결제
 
 **2. 심사 보완 (계정 없이 지금 가능)**
-- [ ] 캠프 채팅 부적절 표현 필터 추가 (신고·차단은 있음, 필터는 코드에 없음)
-- [ ] 이용약관의 부적절 콘텐츠 금지·제재 조항 확인
-- [ ] 개인정보 처리방침에 앱 로컬 알림 설명 추가
-- [ ] 심사용 데모 계정 준비
-- [ ] 스토어 설명 초안 확정 (아래)
+- [x] 캠프 채팅·닉네임 부적절 표현 가림 (`lib/silent-camp.ts`, 신고·차단과 함께)
+- [x] 이용약관의 부적절 콘텐츠 금지·제재 조항 확인 ("함께하는 캠프" 절)
+- [x] 개인정보 처리방침에 앱 로컬 알림 설명 추가
+- [ ] 심사용 데모 계정 생성 (소유자 직접, 아래 심사 메모 참고)
+- [ ] 스토어 설명 초안 확인 (아래, 소유자)
 
 **3. iPhone 빌드·검증 (Apple 가입 후)**
 - [ ] 서명·TestFlight 업로드 CI 구성 (API 키는 CI 비밀값으로 보관)
@@ -79,11 +79,23 @@ Focus Quest는 Supabase 인증과 Cloudflare API를 사용하는 온라인 서�
 - 개인정보 처리방침 URL: https://focus-quest.hoya0328.workers.dev/privacy
 - 개인정보 수집 라벨 후보: 이메일, 사용자 ID, 사용자 콘텐츠(공부 기록·PDF·캠프 대화·문의), 사용 데이터. 추적 없음. 제출 전 `PRIVACY_IMPLEMENTATION.md`와 대조한다.
 
+### 심사 메모 초안
+
+App Store Connect의 App Review 정보에 입력한다. 데모 계정은 심사 전용 이메일로 앱에서 가입·메일 인증을 마친 뒤 비밀번호를 App Store Connect에만 적는다(저장소·채팅에 남기지 않는다).
+
+> Focus Quest is a Pomodoro focus timer. The timer works without an account: choose a companion and tap the start button. The demo account is only needed for cloud sync, PDF study materials and private camps.
+> Notifications: turn on the end-of-session alert in timer settings, then lock the device.
+> Private camps are invite-code only. Chat is not stored, objectionable words are masked, and members can block or report others.
+> Account deletion: sign in, open the account menu, and choose delete account.
+> There are no purchases.
+
+- 지원 URL: https://focus-quest.hoya0328.workers.dev/terms (문의 이메일 포함)
+
 ### 심사 위험
 
 | 지침 | 위험 | 대응 |
 | --- | --- | --- |
 | 4.2 최소 기능 | 웹을 감싼 앱으로 판단해 거절 가능. 현재 네이티브 기능은 로컬 알림뿐 | 거절되면 잠금화면 타이머(Live Activity)·위젯 추가 |
-| 1.2 사용자 콘텐츠 | 비공개 캠프 채팅. 신고·차단은 있으나 부적절 표현 필터 확인 필요 | 제출 전 점검 |
+| 1.2 사용자 콘텐츠 | 비공개 캠프 채팅. 단어 목록 가림은 우회 가능 | 신고·차단·약관 제재 병행, 지적되면 서버 검사 추가 |
 | 3.1.1 결제 | 가격대를 묻는 Plus 관심 조사가 외부 결제 예고로 보일 수 있음 | 지적되면 앱에서 숨김 |
 | 5.1.1(v) 계정 삭제 | 앱 안 계정 삭제 필요 | 기존 기능 사용, 실기기 확인 |
