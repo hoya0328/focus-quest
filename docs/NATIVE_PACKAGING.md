@@ -52,6 +52,21 @@ Focus Quest는 Supabase 인증과 Cloudflare API를 사용하는 온라인 서�
 - [ ] 심사용 데모 계정 생성 (소유자 직접, 아래 심사 메모 참고)
 - [ ] 스토어 설명 초안 확인 (아래, 소유자)
 
+**2-1. 웹 파일 내장으로 전환 (제출 전 필수, 보류 중: 소유자 지시 후 착수)**
+
+현재 `server.url`은 [Capacitor 문서](https://capacitorjs.com/docs/config)상 정식 출시용이 아니다. 2026-12-08 임시 Vite 빌드로 첫 화면·이미지 표시를 확인했다(타이머·로그인 미확인, 코드 미반영).
+
+- [ ] 앱 전용 Vite 빌드(`app/page.tsx` 진입, 전역 CSS 3개)를 `webDir`로 지정하고 `server.url` 제거
+- [ ] `next/image`를 앱 빌드에서 `img`로 대체 (그대로면 React #130 흰 화면)
+- [ ] `NEXT_PUBLIC_SUPABASE_URL`·`ANON_KEY` 등 빌드 값 주입
+- [ ] 계정 삭제·문의 API를 절대 주소로 호출하고 앱 출처 허용 (`/api/account`는 같은 출처만 허용)
+- [ ] 가입 메일·비밀번호 재설정·캠프 초대 링크를 `PUBLIC_SERVICE_URL` 기준으로 생성
+- [ ] 개인정보 처리방침·약관 링크를 웹 주소로 연결
+- [ ] 앱에서 서비스 워커·방문 분석 끄기
+- [ ] CI에 앱 빌드 단계 추가, `tests/native-app.test.mjs`와 위 "iOS 앱" 설명 갱신
+
+전환 후에는 웹 배포가 앱에 반영되지 않으며, 앱 변경은 새 버전 심사가 필요하다.
+
 **3. iPhone 빌드·검증 (Apple 가입 후)**
 - [ ] 서명·TestFlight 업로드 CI 구성 (API 키는 CI 비밀값으로 보관)
 - [ ] 실기기: 잠금·앱 종료 상태의 알림
