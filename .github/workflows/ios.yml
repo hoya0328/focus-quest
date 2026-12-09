@@ -20,6 +20,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx cap sync ios
+      - name: Build the bundled app (cloud sign-in is off without NEXT_PUBLIC_SUPABASE_* values)
+        run: npm run native:sync
       - name: Build for the simulator without signing
         run: xcodebuild -project ios/App/App.xcodeproj -scheme App -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

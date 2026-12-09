@@ -36,6 +36,6 @@
 
 계약은 기능 ID·수용 기준·소스/테스트 연결로 유지한다. 새 API/테이블은 문서 검사에서 누락을 확인한다. 개인 작업 체계·상세 실행 로그를 기술 결정과 섞지 않는다. [변경 기준](../CONTRIBUTING.md).
 
-## iOS는 운영 사이트를 여는 Capacitor 셸
+## iOS는 웹 UI를 담은 Capacitor 앱
 
-서버 렌더링 앱이라 정적 파일을 앱에 복사하지 않고 운영 주소를 불러온다. WKWebView에는 웹 알림이 없어 종료·출발 알림만 로컬 알림으로 대체한다. 화면은 웹과 한 벌로 유지한다. [패키징 기준](NATIVE_PACKAGING.md#ios-앱-app-store).
+Capacitor `server.url`은 정식 출시용이 아니고 앱이 자체 완결형이어야 하므로 `native/`의 별도 Vite 빌드로 `app/page.tsx`를 앱에 담는다. 서버 호출만 운영 주소로 보내고 워커가 앱 출처를 계정·문의 두 경로에만 허용한다. WKWebView에는 웹 알림이 없어 종료·출발 알림만 로컬 알림으로 대체한다. 화면은 웹과 한 벌로 유지하며, 웹 배포는 앱에 반영되지 않는다. [패키징 기준](NATIVE_PACKAGING.md#ios-앱-app-store).

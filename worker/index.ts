@@ -4,6 +4,7 @@ import handler from "vinext/server/app-router-entry";
 import { createClient } from "@supabase/supabase-js";
 import webpush from "web-push";
 import { cleanupDeletedPdfs } from "../lib/cleanup-deleted-pdfs";
+import { nativeCorsHeaders } from "../lib/native-origin";
 
 interface Env {
   ASSETS: Fetcher;
@@ -171,6 +172,18 @@ const worker = {
         },
       }, allowedWidths);
       return withSecurityHeaders(imageResponse, url);
+    }
+
+    const nativeCors = nativeCorsHeaders(request.headers.get("origin"), url.pathname);
+    if (nativeCors) {
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: nativeCors });
+      // The routes' same-origin guard protects cookie-less browser calls; the bundled app's origin is allowed above.
+      const headers = new Headers(request.headers);
+      headers.delete("origin");
+      const response = await handler.fetch(new Request(request, { headers }), env, ctx);
+      const withCors = new Response(response.body, response);
+      for (const [name, value] of Object.entries(nativeCors)) withCors.headers.set(name, value);
+      return withSecurityHeaders(withCors, url);
     }
 
     const analyticsEnabled = url.pathname === "/" && /^[a-f0-9]{32}$/i.test(env.CLOUDFLARE_WEB_ANALYTICS_TOKEN ?? "");

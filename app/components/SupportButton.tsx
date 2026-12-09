@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { SUPPORT_CATEGORIES, SUPPORT_MAX_LENGTH, SUPPORT_NOTICE_VERSION, type SupportCategory } from "@/lib/support-requests";
+import { apiUrl } from "@/lib/native-app";
 import "../support.css";
 
 export default function SupportButton({ onOpen }: { onOpen?: () => void }) {
@@ -22,7 +23,7 @@ export default function SupportButton({ onOpen }: { onOpen?: () => void }) {
     sending.current = true; setBusy(true); setError("");
     submissionId.current ??= crypto.randomUUID();
     try {
-      const response = await fetch("/api/support", {
+      const response = await fetch(apiUrl("/api/support"), {
         method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(15_000),
         body: JSON.stringify({ id: submissionId.current, category, message, consent, noticeVersion: SUPPORT_NOTICE_VERSION }),
       });

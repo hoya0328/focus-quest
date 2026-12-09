@@ -19,6 +19,7 @@ import {
 } from "@/lib/silent-camp";
 import type { AdventureId } from "@/lib/pomodoro";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import { siteHref } from "@/lib/native-app";
 
 export type CampStatus = "idle" | "connecting" | "joined" | "error";
 export type CampRole = "leader" | "member" | null;
@@ -586,7 +587,7 @@ export function useSilentCamp({
   }, [adventureId, focusMinutes, join, nickname]);
 
   const copyInvite = useCallback(async () => {
-    await navigator.clipboard.writeText(createCampInviteUrl(window.location.href, code));
+    await navigator.clipboard.writeText(createCampInviteUrl(siteHref(), code));
     setMessage("초대 링크를 복사했어요.");
   }, [code]);
 

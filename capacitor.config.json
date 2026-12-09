@@ -3,10 +3,6 @@
   "appName": "Focus Quest",
   "webDir": "native-web",
   "backgroundColor": "#160f1f",
-  "server": {
-    "url": "https://focus-quest.hoya0328.workers.dev",
-    "errorPath": "index.html"
-  },
   "plugins": {
     "LocalNotifications": {
       "presentationOptions": ["banner", "list", "sound"]

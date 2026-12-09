@@ -24,7 +24,7 @@ Focus Quest는 Supabase 인증과 Cloudflare API를 사용하는 온라인 서�
 
 ## iOS 앱 (App Store)
 
-`ios/`는 Capacitor 셸이며 `capacitor.config.json`의 `server.url`로 운영 사이트를 불러온다. 화면·기능·계정은 웹과 같고, 웹을 배포하면 앱에도 반영된다. 따라서 **앱 전용 동작(`lib/native-app.ts`)은 웹을 배포해야 앱에서 동작한다.**
+`ios/`는 Capacitor 셸이며 `native/`의 앱 전용 Vite 빌드(`npm run build:native`)가 `app/page.tsx`를 `native-web/`(Git 제외)으로 묶어 앱 안에 담는다. 화면·기능·계정은 웹과 같다. **웹을 배포해도 앱은 바뀌지 않으며, 앱 변경은 새 버전 심사가 필요하다.** 서버 호출(`/api/account`, `/api/support`)만 운영 사이트로 간다.
 
 | 항목 | 값·동작 |
 | --- | --- |
@@ -33,10 +33,14 @@ Focus Quest는 Supabase 인증과 Cloudflare API를 사용하는 온라인 서�
 | 알림 | 집중 종료·매일 출발 알림을 기기 로컬 알림으로 예약 (Web Push 미사용) |
 | 앱에서 다른 점 | 설치 안내는 "설치됨" 표시, Google 로그인 숨김, 작은 타이머 미지원 |
 | 이메일 인증·비밀번호 재설정 | 메일 링크는 Safari에서 열리며, 이후 앱에서 로그인 |
-| 오프라인 | `native-web/index.html` 연결 안내 화면 |
+| 서버 호출 | `apiUrl()`로 운영 주소 호출. 워커가 `capacitor://localhost` 출처를 이 두 경로에만 허용 (`lib/native-origin.ts`) |
+| 링크 | `/privacy` 등 앱에 없는 페이지는 클릭 시 웹 주소로 바꿔 Safari에서 열림 (`native/main.tsx`) |
+| 가입 메일·초대 링크 | `siteOrigin()`·`siteHref()`로 웹 주소 기준 생성 |
+| 오프라인 | 화면은 앱 안에 있어 열림. 로그인·동기화·문의는 연결 필요 |
+| 빌드 값 | `NEXT_PUBLIC_*`를 `.env.local`에서 읽어 번들에 넣음. 값이 없으면 클라우드 로그인이 꺼진 빌드(CI 컴파일 검사용) |
 | 빌드 검증 | GitHub Actions `iOS build` (서명 없는 시뮬레이터 빌드) |
 
-설정이나 플러그인을 바꾸면 `npx cap sync ios`를 실행한다. Capacitor CLI는 Node 24 이상이 필요하다.
+화면·플러그인·설정을 바꾸면 `npm run native:sync`(앱 빌드 후 `cap sync ios`)를 실행한다. Capacitor CLI는 Node 24 이상이 필요하다.
 
 ### 앱 출시 투두 (2026-12-08 기준)
 
@@ -52,18 +56,19 @@ Focus Quest는 Supabase 인증과 Cloudflare API를 사용하는 온라인 서�
 - [ ] 심사용 데모 계정 생성 (소유자 직접, 아래 심사 메모 참고)
 - [ ] 스토어 설명 초안 확인 (아래, 소유자)
 
-**2-1. 웹 파일 내장으로 전환 (제출 전 필수, 보류 중: 소유자 지시 후 착수)**
+**2-1. 웹 파일 내장으로 전환 (코드 완료 2026-12-09, 배포·실기기 검증 대기)**
 
-현재 `server.url`은 [Capacitor 문서](https://capacitorjs.com/docs/config)상 정식 출시용이 아니다. 2026-12-08 임시 Vite 빌드로 첫 화면·이미지 표시를 확인했다(타이머·로그인 미확인, 코드 미반영).
+`server.url`은 [Capacitor 문서](https://capacitorjs.com/docs/config)상 정식 출시용이 아니어서 제거했다. 브라우저에서 앱 번들의 첫 화면·이미지·링크 변환을 확인했다. 워커 CORS 허용은 **웹 배포 후** 실제 호출로 확인해야 하며, 타이머·로그인·알림은 실기기에서 확인하지 않았다.
 
-- [ ] 앱 전용 Vite 빌드(`app/page.tsx` 진입, 전역 CSS 3개)를 `webDir`로 지정하고 `server.url` 제거
-- [ ] `next/image`를 앱 빌드에서 `img`로 대체 (그대로면 React #130 흰 화면)
-- [ ] `NEXT_PUBLIC_SUPABASE_URL`·`ANON_KEY` 등 빌드 값 주입
-- [ ] 계정 삭제·문의 API를 절대 주소로 호출하고 앱 출처 허용 (`/api/account`는 같은 출처만 허용)
-- [ ] 가입 메일·비밀번호 재설정·캠프 초대 링크를 `PUBLIC_SERVICE_URL` 기준으로 생성
-- [ ] 개인정보 처리방침·약관 링크를 웹 주소로 연결
-- [ ] 앱에서 서비스 워커·방문 분석 끄기
-- [ ] CI에 앱 빌드 단계 추가, `tests/native-app.test.mjs`와 위 "iOS 앱" 설명 갱신
+- [x] 앱 전용 Vite 빌드(`app/page.tsx` 진입, 전역 CSS 3개)를 `webDir`로 지정하고 `server.url` 제거
+- [x] `next/image`를 앱 빌드에서 `img`로 대체 (그대로면 React #130 흰 화면)
+- [x] `NEXT_PUBLIC_SUPABASE_URL`·`ANON_KEY` 등 빌드 값 주입
+- [x] 계정 삭제·문의 API를 절대 주소로 호출하고 앱 출처 허용 (`/api/account`는 같은 출처만 허용)
+- [x] 가입 메일·비밀번호 재설정·캠프 초대 링크를 `PUBLIC_SERVICE_URL` 기준으로 생성
+- [x] 개인정보 처리방침·약관 링크를 웹 주소로 연결
+- [x] 앱에서 방문 분석 끄기 (루트 레이아웃을 쓰지 않음). 서비스 워커는 WKWebView에서 지원되지 않음
+- [x] CI에 앱 빌드 단계 추가, `tests/native-app.test.mjs`와 위 "iOS 앱" 설명 갱신
+- [ ] 웹 배포 후 `OPTIONS /api/account` 등에 앱 출처로 요청해 허용 확인
 
 전환 후에는 웹 배포가 앱에 반영되지 않으며, 앱 변경은 새 버전 심사가 필요하다.
 

@@ -24,7 +24,7 @@ import {
   isGoogleAuthEnabled,
   isSupabaseConfigured,
 } from "@/lib/supabase-client";
-import { isNativeApp } from "@/lib/native-app";
+import { apiUrl, isNativeApp, siteOrigin } from "@/lib/native-app";
 
 export type CloudSyncStatus =
   | "checking"
@@ -470,7 +470,7 @@ export function useCloudSync({
       }
       const { data: authData, error } = await supabase.auth.signUp({
         email: email.trim(),
-        options: { emailRedirectTo: window.location.origin, data: privacyMetadata },
+        options: { emailRedirectTo: siteOrigin(), data: privacyMetadata },
         password,
       });
       if (error) {
@@ -491,7 +491,7 @@ export function useCloudSync({
       return { message: "Google 로그인이 아직 연결되지 않았습니다.", ok: false };
     }
     const { error } = await supabase.auth.signInWithOAuth({
-      options: { redirectTo: window.location.origin },
+      options: { redirectTo: siteOrigin() },
       provider: "google",
     });
     return error
@@ -506,7 +506,7 @@ export function useCloudSync({
       }
       const { error } = await supabase.auth.resetPasswordForEmail(
         email.trim(),
-        { redirectTo: window.location.origin },
+        { redirectTo: siteOrigin() },
       );
       return error
         ? { message: "재설정 메일을 보내지 못했습니다.", ok: false }
@@ -587,7 +587,7 @@ export function useCloudSync({
     }
 
     try {
-      const result = await fetch("/api/account", {
+      const result = await fetch(apiUrl("/api/account"), {
         method: "DELETE",
         headers: {
           authorization: `Bearer ${token}`,

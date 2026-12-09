@@ -25,7 +25,7 @@
 | [app/components/ExamExpeditionPanel.tsx](../../app/components/ExamExpeditionPanel.tsx) | `ExamExpeditionPanel` (L6) |
 | [app/components/FishingQuestScene.tsx](../../app/components/FishingQuestScene.tsx) | `FishingQuestScene` (L31) |
 | [app/components/InstallGuide.tsx](../../app/components/InstallGuide.tsx) | `InstallGuide` (L6) |
-| [app/components/OperatorInboxLink.tsx](../../app/components/OperatorInboxLink.tsx) | `OperatorInboxLink` (L6) |
+| [app/components/OperatorInboxLink.tsx](../../app/components/OperatorInboxLink.tsx) | `OperatorInboxLink` (L7) |
 | [app/components/PlusInterestPanel.tsx](../../app/components/PlusInterestPanel.tsx) | `PlusInterestPanel` (L11) |
 | [app/components/QuestBoard.tsx](../../app/components/QuestBoard.tsx) | `QuestBoard` (L73) |
 | [app/components/RestQuestScene.tsx](../../app/components/RestQuestScene.tsx) | `RestQuestScene` (L42) |
@@ -33,7 +33,7 @@
 | [app/components/SceneErrorBoundary.tsx](../../app/components/SceneErrorBoundary.tsx) | `SceneErrorBoundary` (L4) |
 | [app/components/StudyMaterialLibrary.tsx](../../app/components/StudyMaterialLibrary.tsx) | `StudyMaterialLibrary` (L32) |
 | [app/components/StudyQuizPanel.tsx](../../app/components/StudyQuizPanel.tsx) | `StudyCheckpointPanel` (L103), `StudyRecallPanel` (L176) |
-| [app/components/SupportButton.tsx](../../app/components/SupportButton.tsx) | `SupportButton` (L7) |
+| [app/components/SupportButton.tsx](../../app/components/SupportButton.tsx) | `SupportButton` (L8) |
 | [app/components/VisitAnalytics.tsx](../../app/components/VisitAnalytics.tsx) | `VisitAnalytics` (L8) |
 | [app/components/WeeklyAdventureLog.tsx](../../app/components/WeeklyAdventureLog.tsx) | `WeeklyAdventureLog` (L48) |
 | [app/components/visit-analytics.css](../../app/components/visit-analytics.css) | 스타일시트 |
@@ -43,7 +43,7 @@
 | [app/hooks/usePlusInterest.ts](../../app/hooks/usePlusInterest.ts) | `PlusInterestLevel` (L6), `PlusPriceBand` (L7), `usePlusInterest` (L19) |
 | [app/hooks/useProductTelemetry.ts](../../app/hooks/useProductTelemetry.ts) | `ProductEventName` (L12), `useProductTelemetry` (L40) |
 | [app/hooks/usePwaInstall.ts](../../app/hooks/usePwaInstall.ts) | `usePwaInstall` (L20) |
-| [app/hooks/useSilentCamp.ts](../../app/hooks/useSilentCamp.ts) | `CampStatus` (L23), `CampRole` (L24), `CampContact` (L25), `CampHistoryEntry` (L32), `CampInvitation` (L40), `useSilentCamp` (L105) |
+| [app/hooks/useSilentCamp.ts](../../app/hooks/useSilentCamp.ts) | `CampStatus` (L24), `CampRole` (L25), `CampContact` (L26), `CampHistoryEntry` (L33), `CampInvitation` (L41), `useSilentCamp` (L106) |
 | [app/hooks/useStudyMaterials.ts](../../app/hooks/useStudyMaterials.ts) | `MaterialPhase` (L16), `useStudyMaterials` (L58) |
 | [app/hooks/useStudyProgress.ts](../../app/hooks/useStudyProgress.ts) | `useStudyProgress` (L24) |
 | [app/hooks/useStudyQuests.ts](../../app/hooks/useStudyQuests.ts) | `QuestStoreStatus` (L18), `useStudyQuests` (L20) |
@@ -79,7 +79,8 @@
 | [lib/cloud-sync-backends.ts](../../lib/cloud-sync-backends.ts) | `CloudBackendResponse` (L19), `CloudBackend` (L24), `createApiCloudBackend` (L83), `createSupabaseCloudBackend` (L117) |
 | [lib/companion-growth.ts](../../lib/companion-growth.ts) | `COMPANION_GROWTH_STORAGE_KEY` (L3), `MAX_COMPANION_GROWTH_ENTRIES` (L4), `CompanionGrowthEntry` (L6), `CompanionStage` (L13), `CompanionGrowth` (L15), `parseCompanionGrowthEntries` (L50), `parseStoredCompanionGrowth` (L58), `growthEntriesFromHistory` (L67), `mergeCompanionGrowthEntries` (L79), `addCompanionGrowthRecord` (L97), `getCompanionGrowth` (L105) |
 | [lib/local-study-coach.ts](../../lib/local-study-coach.ts) | `LocalStudyGuide` (L3), `createLocalStudyGuide` (L33) |
-| [lib/native-app.ts](../../lib/native-app.ts) | `isNativeApp` (L5), `requestNativeNotificationPermission` (L13), `scheduleNativeDailyReminder` (L18), `cancelNativeDailyReminder` (L31), `scheduleNativeSessionEnd` (L36), `cancelNativeSessionEnd` (L44) |
+| [lib/native-app.ts](../../lib/native-app.ts) | `isNativeApp` (L7), `apiUrl` (L13), `siteOrigin` (L17), `siteHref` (L21), `requestNativeNotificationPermission` (L28), `scheduleNativeDailyReminder` (L33), `cancelNativeDailyReminder` (L46), `scheduleNativeSessionEnd` (L51), `cancelNativeSessionEnd` (L59) |
+| [lib/native-origin.ts](../../lib/native-origin.ts) | `NATIVE_APP_ORIGIN` (L2), `nativeCorsHeaders` (L5) |
 | [lib/operating-policy.ts](../../lib/operating-policy.ts) | `OPERATING_POLICY_VERSION` (L1), `TERMS_VERSION` (L2), `TERMS_PATH` (L3), `BACKUP_RETENTION_DAYS` (L4), `EVENT_RETENTION_DAYS` (L5), `RESOLVED_CASE_RETENTION_DAYS` (L6), `MAX_STUDY_PDFS` (L7), `MAX_STUDY_PDF_TOTAL_BYTES` (L8), `expirationDate` (L9) |
 | [lib/operations-dashboard.ts](../../lib/operations-dashboard.ts) | `DashboardEvent` (L3), `operatorIds` (L13), `buildDashboard` (L22), `OperationsDashboard` (L61), `createOperationsEndpoint` (L72) |
 | [lib/operations.ts](../../lib/operations.ts) | `ProductEventSnapshot` (L1), `OperationsReport` (L7), `buildOperationsReport` (L23), `BackupManifest` (L74), `validateBackupManifest` (L81) |
@@ -151,7 +152,7 @@
 | [tests/study-quests.test.mjs](../../tests/study-quests.test.mjs) | — |
 | [tests/support-requests.test.mjs](../../tests/support-requests.test.mjs) | — |
 | [tests/virtual-user-qa.test.mjs](../../tests/virtual-user-qa.test.mjs) | — |
-| [worker/index.ts](../../worker/index.ts) | `default` (L204) |
+| [worker/index.ts](../../worker/index.ts) | `default` (L217) |
 
 ## SQL 테이블 최초 정의
 

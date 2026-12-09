@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-client";
+import { apiUrl } from "@/lib/native-app";
 
 export default function OperatorInboxLink() {
   const [allowed, setAllowed] = useState(false);
@@ -16,7 +17,7 @@ export default function OperatorInboxLink() {
       try {
         const session = (await client.auth.getSession()).data.session;
         if (!session || controller.signal.aborted) return;
-        const response = await fetch("/api/support?access=1", { headers: { Authorization: `Bearer ${session.access_token}` }, cache: "no-store", signal: controller.signal });
+        const response = await fetch(apiUrl("/api/support?access=1"), { headers: { Authorization: `Bearer ${session.access_token}` }, cache: "no-store", signal: controller.signal });
         if (current === generation && !controller.signal.aborted) setAllowed(response.ok && (await response.json()).allowed === true);
       } catch { /* An optional operator shortcut must never block ordinary account use. */ }
     };

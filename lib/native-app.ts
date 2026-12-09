@@ -1,10 +1,25 @@
-// The iOS shell loads the live site; WKWebView has no web Notification or Push, so use local notifications.
+import { PUBLIC_SERVICE_URL } from "./service-config.ts";
+
+// The iOS app bundles the web UI; WKWebView has no web Notification or Push, so use local notifications.
 const SESSION_END_ID = 1;
 const DAILY_REMINDER_ID = 2;
 
 export function isNativeApp() {
   const bridge = (globalThis as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
   return Boolean(bridge?.isNativePlatform?.());
+}
+
+// The bundled app is not served by the website, so server routes and links need absolute addresses.
+export function apiUrl(path: string) {
+  return isNativeApp() ? PUBLIC_SERVICE_URL + path : path;
+}
+
+export function siteOrigin() {
+  return isNativeApp() ? PUBLIC_SERVICE_URL : window.location.origin;
+}
+
+export function siteHref() {
+  return isNativeApp() ? `${PUBLIC_SERVICE_URL}/` : window.location.href;
 }
 
 // Never return the plugin object from a promise: its proxy looks like a thenable.
