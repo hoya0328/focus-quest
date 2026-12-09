@@ -177,9 +177,9 @@ const worker = {
     const nativeCors = nativeCorsHeaders(request.headers.get("origin"), url.pathname);
     if (nativeCors) {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: nativeCors });
-      // The routes' same-origin guard protects cookie-less browser calls; the bundled app's origin is allowed above.
+      // The routes' same-origin guards (some reject a missing Origin) protect cookie-less browser calls; the app origin is allowed above.
       const headers = new Headers(request.headers);
-      headers.delete("origin");
+      headers.set("origin", url.origin);
       const response = await handler.fetch(new Request(request, { headers }), env, ctx);
       const withCors = new Response(response.body, response);
       for (const [name, value] of Object.entries(nativeCors)) withCors.headers.set(name, value);
